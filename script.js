@@ -44,10 +44,11 @@ let hard = false;
 
 let cost = {
 	speedup: 10,
-	stuffup: 100
+	stuffup: 100,
+	loopbuy: 10
 }
 
-let rebirthCost = [150, 75, 200]
+let rebirthCost = [-1500, -750, -2000]
 
 let position = 10;
 let height = 0;
@@ -69,6 +70,7 @@ let collected = false;
 let landed = true;
 
 let mult = 1;
+let expo = 1;
 
 function move() {
 	if (!dead) {
@@ -117,15 +119,17 @@ function move() {
 
 	for (const type in cost) {
 		const button = upgrades.querySelector(`#${type} button`);
+		const have = type === "loopbuy" ? loops : points;
+		const unit = type === "loopbuy" ? "loops" : "stuffs";
 		let status;
 		if (!landed) {
 			status = "LAND FIRST";
-		} else if (points < cost[type]) {
+		} else if (have < cost[type]) {
 			status = "TOO EXPENSIVE";
 		} else {
 			status = "BUY";
 		}
-		button.textContent = `${cost[type]} stuffs: ${status}`;
+		button.textContent = `${cost[type]} ${unit}: ${status}`;
 	}
 
 	let rebirthStatus;
@@ -227,6 +231,11 @@ function buy(type) {
 			cost["stuffup"] *= 3;
 			box.textContent = `+${pointAdd}`
 		}
+		if (type === "loopbuy" && loops >= cost["loopbuy"]){
+			loops -= cost["loopbuy"];
+			expo = Math.round((expo + 0.1) * 10) / 10;
+			cost["loopbuy"] *= 2;
+		}
 		if (type === "rebirth" && speed >= rebirthCost[0] && loops >= rebirthCost[1] && points >= rebirthCost[2]) {
 			position = 10;
 			height = 0;
@@ -243,7 +252,7 @@ function buy(type) {
 			cost["stuffup"] = 100;
 			box.textContent = "+10";
 			addPet();
-			rebirthCost = rebirthCost.map((c) => c + int(Math.random() * 50));
+			rebirthCost = rebirthCost.map((c) => c + Math.floor(Math.random() * 50));
 		}
 	}
 }
@@ -253,7 +262,7 @@ function clicky() {
 	if (!dead) {
 		v = 1.5;
 		spin = 360;
-		speed += (speedAdd * mult);
+		speed += (speedAdd * mult) ** expo;
 	}
 	if (height === 0) height = 0.1;
 }
