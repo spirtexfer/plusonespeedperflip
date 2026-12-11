@@ -47,7 +47,7 @@ let cost = {
 	stuffup: 100
 }
 
-let rebirthCost = [200, 100, 250]
+let rebirthCost = [150, 75, 200]
 
 let position = 10;
 let height = 0;
