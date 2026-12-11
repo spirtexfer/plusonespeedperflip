@@ -21,9 +21,9 @@ let rebirthCost = [200, 100, 250]
 let position = 10;
 let height = 0;
 
-let speed = 200;
-let points = 250;
-let loops = 100;
+let speed = 0;
+let points = 0;
+let loops = 0;
 
 let speedAdd = 1;
 let pointAdd = 10;
