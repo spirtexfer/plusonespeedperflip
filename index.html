@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<head>
+	<link rel="stylesheet" href="style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+	<script src="script.js" defer></script>
+
+	<title>+1 speed per flip</title>
+</head>
+<body>
+	<div class="counter" id="speed">Speed: 0</div>
+	<div class="counter" id="loops">Loops: 0</div>
+	<div class="counter" id="points">Stuff: 0</div>
+	<div id="car"><img src="car.png"></div>
+	<div id="box">+10</div>
+	<div id="ground"></div>
+	<div id="upgrades">
+		<div class="upgrade" id="speedup">
+			<button onclick="event.stopPropagation(); buy('speedup');">TOO EXPENSIVE</button>
+			<p>+1 speed per flip</p>
+		</div>
+		<div class="upgrade" id="stuffup">
+			<button onclick="event.stopPropagation(); buy('stuffup');">TOO EXPENSIVE</button>
+			<p>+10 stuffs each time</p>
+		</div>
+		<div class="upgrade" id="rebirth">
+			<button onclick="event.stopPropagation(); buy('rebirth');">TOO EXPENSIVE</button>
+			<p>REBIRTH</p>
+		</div>
+	</div>
+	<button id="mode" onclick="event.stopPropagation(); toggle();">CHANGE TO HARD</button>
+</body>
+</html>

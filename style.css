@@ -1,0 +1,91 @@
+body {
+	user-select: none;
+}
+
+
+#car img {
+	width: 128px;
+	image-rendering: -moz-crisp-edges;
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
+}
+
+#car {
+	position: absolute;
+	bottom: 10%;
+	left: 10%;
+	transform: translate(-50%, -100%);
+}
+
+#box {
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 128px;
+	height: 128px;
+	transform: translate(-50%, -50%);
+	top: 40%;
+	left: 50%;
+	background-color: lightblue;
+	outline: 8px dashed darkblue;
+	font-size: 32px;
+	font-family: 'Space Mono', monospace;
+    font-weight: 400;
+	filter: opacity(0.5);
+}
+#ground {
+	position: absolute;
+	width: 100%;
+	height: 11%;
+	bottom: 0%;
+	left: 0%;
+	background-color: gray;
+}
+
+.counter {
+	position: absolute;
+	font-size: 32px;
+	left: 2%;
+	font-family: 'Space Mono', monospace;
+    font-weight: 400;
+}
+
+#speed { top: 0%; }
+#loops { top: 5%; }
+#points { top: 10%; }
+
+
+#upgrades {
+	position: absolute;
+	transform: translate(-50%, 0%);
+	top: 0%;
+	left: 50%;
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+}
+
+.upgrade {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.upgrade button,
+.upgrade p {
+	font-family: 'Space Mono', monospace;
+    font-weight: 400;}
+
+.upgrade p {
+	margin: 4px 0 0 0;
+}
+
+#mode {
+	position: absolute;
+	transform: translate(-50%, 0%);
+	top: 95%;
+	left: 90%;
+	font-family: 'Space Mono', monospace;
+    font-weight: 400;
+}
