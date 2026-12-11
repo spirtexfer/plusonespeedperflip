@@ -45,7 +45,7 @@ let hard = false;
 let cost = {
 	speedup: 10,
 	stuffup: 100,
-	loopbuy: 10
+	loopbuy: 100
 }
 
 let rebirthCost = [-1500, -750, -2000]
