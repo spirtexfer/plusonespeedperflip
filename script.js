@@ -243,7 +243,7 @@ function buy(type) {
 			cost["stuffup"] = 100;
 			box.textContent = "+10";
 			addPet();
-			rebirthCost = rebirthCost.map((c) => c + (Math.random() * 50));
+			rebirthCost = rebirthCost.map((c) => c + int(Math.random() * 50));
 		}
 	}
 }
