@@ -48,7 +48,7 @@ let cost = {
 	loopbuy: 100
 }
 
-let rebirthCost = [-1500, -750, -2000]
+let rebirthCost = [200, 75, 200]
 
 let position = 10;
 let height = 0;
