@@ -89,3 +89,9 @@ body {
 	font-family: 'Space Mono', monospace;
     font-weight: 400;
 }
+
+.pet {
+	position: absolute;
+	width: 32px;
+	height: 32px;
+}

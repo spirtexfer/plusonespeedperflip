@@ -9,6 +9,37 @@ const pointCounter = document.querySelector("#points");
 
 const upgrades = document.querySelector("#upgrades");
 
+const target = car;
+const followers = [];
+const gap = 40;
+
+function addPet() {
+	const newDiv = document.createElement("div");
+	newDiv.classList.add("pet");
+	newDiv.textContent = ":D";
+	document.body.appendChild(newDiv);
+
+	const pet = { el: newDiv, x: target.offsetLeft, y: target.offsetTop, bonus: 0 };
+	followers.push(pet);
+
+	const roll = setInterval(() => {
+		newDiv.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+	}, 80);
+
+	setTimeout(() => {
+		clearInterval(roll);
+		const hue = Math.random() * 360;
+		newDiv.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+
+		const distFromRed = Math.min(hue, 360 - hue);
+		pet.bonus = Math.round((2 - (distFromRed / 180) * 1.8) * 10) / 10;
+		newDiv.textContent = `+${pet.bonus}`;
+
+		mult = 1;
+		followers.forEach((f) => mult += f.bonus);
+	}, 1500);
+}
+
 let hard = false;
 
 let cost = {
@@ -16,7 +47,7 @@ let cost = {
 	stuffup: 100
 }
 
-let rebirthCost = [200, 100, 250]
+let rebirthCost = [-100, -100, -100]
 
 let position = 10;
 let height = 0;
@@ -80,7 +111,7 @@ function move() {
 	car.style.bottom = `${10 + height}%`;
 	car.style.transform = `rotate(${angle}deg)`;
 
-	speedCounter.textContent = `Speed: ${speed}`;
+	speedCounter.textContent = `Speed: ${Math.round(speed)}`;
 	pointCounter.textContent = `Stuff: ${points}`;
 	loopCounter.textContent = `Loops: ${loops}`;
 
@@ -112,6 +143,39 @@ function move() {
 	if (!(carHitBox.top > boxHitBox.bottom || carHitBox.right < boxHitBox.left || carHitBox.bottom < boxHitBox.top || carHitBox.left > boxHitBox.right) && !collected) {get();}
 
 	requestAnimationFrame(move);
+}
+
+function follow() {
+	let leadX = target.offsetLeft;
+	let leadY = target.offsetTop;
+
+	const screenWidth = document.documentElement.clientWidth;
+	const loopWidth = screenWidth * 1.1;
+
+	followers.forEach((follower) => {
+		let dx = leadX - follower.x;
+		if (dx > loopWidth / 2) dx -= loopWidth;
+		if (dx < -loopWidth / 2) dx += loopWidth;
+		const dy = leadY - follower.y;
+		const dist = Math.hypot(dx, dy);
+
+		if (dist > gap) {
+			const pull = (1 - gap / dist) * 0.03;
+			follower.x += dx * pull;
+			follower.y += dy * pull;
+		}
+
+		if (follower.x >= screenWidth * 1.05) follower.x -= loopWidth;
+		if (follower.x < -screenWidth * 0.05) follower.x += loopWidth;
+
+		follower.el.style.left = `${follower.x}px`;
+		follower.el.style.top = `${follower.y}px`;
+
+		leadX = follower.x;
+		leadY = follower.y;
+	});
+
+	requestAnimationFrame(follow);
 }
 
 function die() {
@@ -178,7 +242,8 @@ function buy(type) {
 			cost["speedup"] = 10;
 			cost["stuffup"] = 100;
 			box.textContent = "+10";
-			mult += 0.5;
+			addPet();
+			rebirthCost = rebirthCost.map((c) => c + 50);
 		}
 	}
 }
@@ -201,3 +266,4 @@ document.addEventListener("keydown", () => {
 });
 
 requestAnimationFrame(move);
+requestAnimationFrame(follow);
